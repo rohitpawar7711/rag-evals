@@ -25,6 +25,18 @@ Metrics come from [DeepEval](https://github.com/confident-ai/deepeval) with a `g
 
 Reranking surfaces the exact passage more often and earlier while passing half as many chunks to the LLM.
 
+## Results (generator and full pipeline)
+Generator, 20 goldens with the correct context supplied: 14/15 answerable passed (threshold 0.7), average faithfulness 0.95, average answer relevancy 0.96, and 5/5 unanswerable questions returned "I don't know".
+
+Full pipeline, 15 answerable + 5 unanswerable (judge: gpt-4o-mini):
+
+| Retriever | Passed | Context relevancy | Faithfulness | Answer relevancy | Unanswerable correct |
+|-----------|--------|-------------------|--------------|------------------|----------------------|
+| Plain, top 10 | 6/15 | 0.41 | 0.98 | 0.88 | 5/5 |
+| Rerank, 20 -> best 5 | 6/15 | 0.47 | 0.92 | 0.94 | 5/5 |
+
+Reranking improves context and answer relevancy at a small cost in faithfulness. The pass count is low because the context-relevancy gate (0.50) is strict.
+
 ## Run
 ```bash
 uv sync
