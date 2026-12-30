@@ -17,6 +17,14 @@ A small Retrieval-Augmented Generation (RAG) pipeline over course transcripts, w
 
 Metrics come from [DeepEval](https://github.com/confident-ai/deepeval) with a `gpt-4o-mini` judge. Each pytest test fails if its pass rate drops below a threshold.
 
+## Results (retriever, 15 goldens)
+| Setting | Session hit | Key-phrase hit | Avg rank of first correct passage |
+|---------|-------------|----------------|-----------------------------------|
+| Plain similarity search, top 10 | 15/15 (100%) | 11/15 (73%) | 2.1 |
+| Cross-encoder rerank, 20 candidates -> best 5 | 14/15 (93%) | 12/15 (80%) | 1.8 |
+
+Reranking surfaces the exact passage more often and earlier while passing half as many chunks to the LLM.
+
 ## Run
 ```bash
 uv sync
